@@ -1,76 +1,31 @@
-# Eliminación gaussiana con pivoteo escalado
+# Evaluación Cálculo Numérico - Sistema Frontal de Junio 2023 en el Maule
 
-Este repositorio resuelve un sistema lineal denso de 12 incógnitas mediante
-eliminación gaussiana, comparando una corrida sin pivoteo con otra con pivoteo
-parcial escalado.
+- **Estudiantes:** Renato Ortiz Inostroza, Ignacio Urrea Osorio
+- **Sección:** s2
+- **Asignatura:**Computación Numerica - Ingeniería Civil Informática (UCM)
 
-## Autoría y asignatura
+## Descripción del problema y de los datos
+Este laboratorio aplica métodos numéricos de interpolación polinomial (Newton, Vandermonde y Lagrange), diferenciación numerica (formulas centradas de 3 puntos) e integración compuesta de Newton-Cotes (Trapecio, Simpson 1/3, Simpson 3/8 y Boole $n=4$) a registros reales del evento hidrometeorológico ocurrido entre el 22 y el 26 de junio de 2023 en la Región del Maule:
+- `data/lluvia_talca.csv`: precipitación acumulada $P(t)$ [mm] registrada cada 3 horas en Talca entre el 22 y el 25 de junio de 2023 ($t \in [0, 96]\text{ h}$), con un dato faltante en $t = 48\text{ h}$.
+- `data/caudal_maule.csv`: caudal medio diario $Q(t)$ del río Maule cerca de Constitución entre el 15 de junio y el 15 de julio de 2023 ($t \in [-7, 23]\text{ días}$).
 
-- **Autores:** Ignacio Urrea y Renato Ortiz
-- **Asignatura:** Computación Numérica (INF-321)
-- **Institución:** Universidad Católica del Maule
-
-## Requisitos
-
-- Python 3.10 o superior.
-- Instalar las dependencias fijadas desde la raíz del repositorio:
-
-```bash
-pip install -r requirements.txt
-```
-
-## Ejecución
-
-Ejecutar desde la raíz del repositorio, es decir, desde el directorio que contiene
-los archivos `readme.md`, `requirements.txt`, `informe.md` y las carpetas `datos/`,
-`src/` y `resultados/`:
-
-```bash
-python src/main.py
-```
-
-El programa genera:
-
-- `resultados/solucion.csv`: incógnitas y dígitos reportados.
-- `resultados/traza_eliminacion.txt`: matrices de los 11 pasos.
-- `resultados/conteo_flops.md`: conteo instrumentado de operaciones.
-- `resultados/residuo.txt`: residuos, normas y métricas numéricas.
-
-## Estructura de carpetas
-
+## Estructura del repositorio
 ```text
-datos/       Matriz A y vector b de entrada.
-src/         Implementación de Gauss, conteo, verificación y punto de entrada.
-resultados/  Archivos generados por la ejecución.
-```
-
-## Resultado resumido
-
-| Incógnita | Valor con pivoteo (10 dígitos) |
-|---|---:|
-| x1 | 0.7384915627 |
-| x2 | -1.205937417 |
-| x3 | 0.004387195200 |
-| x4 | -0.09172645380 |
-| x5 | 2.846109373 |
-| x6 | -0.006281540899 |
-| x7 | 1.473820592 |
-| x8 | -0.03849271640 |
-| x9 | 0.9152648037 |
-| x10 | -2.607139485 |
-| x11 | 0.05187362940 |
-| x12 | -1.084937163 |
-
-| Métrica | Resultado |
-|---|---:|
-| Total de FLOPs aritméticos | 1354 |
-| Norma infinito del residuo con pivoteo | `2.2908764385e-10` |
-
-## Informe técnico
-
-El desarrollo y análisis completo están en [informe.md](informe.md).
-
-## Nota de uso académico
-
-Este repositorio se entrega para fines académicos. El código y los resultados
-deben ser comprendidos y defendidos por el estudiante.
+computacionnumerica_lab4_renatoortiz/
+├── README.md
+├── informe.md
+├── requirements.txt
+├── .gitignore
+├── data/
+│   ├── lluvia_talca.csv
+│   └── caudal_maule.csv
+├── src/
+│   ├── p1_newton.py
+│   ├── p2_vandermonde_lagrange.py
+│   ├── p3_derivacion.py
+│   ├── p4_integracion.py
+│   └── p5_volumenes.py
+└── results/
+    ├── p1_interpolacion_newton.png
+    ├── p2_peak_maule.png
+    └── p4_volumenes_newton_cotes.png
